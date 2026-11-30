@@ -1,9 +1,8 @@
 import os
 import json
 import requests
-import pkg_resources
 
-from pkg_resources import DistributionNotFound
+import importlib.metadata
 
 from types import ModuleType
 
@@ -83,8 +82,8 @@ class Client:
     def _get_version(self):
         version = ""
         try: # nosemgrep : gitlab.bandit.B110
-            version = pkg_resources.require("razorpay")[0].version
-        except DistributionNotFound:  # pragma: no cover
+            version = importlib.metadata.version("razorpay")
+        except importlib.metadata.PackageNotFoundError:  # pragma: no cover
             pass
         return version
 
